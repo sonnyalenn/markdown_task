@@ -30,3 +30,13 @@ def menu() -> str:
         if choice in ("0", "1", "2"):
             return choice
         print("Нет такого пункта, повторите ввод")
+
+
+def main():
+    actions = {"1": bold, "2": itallic}
+    while (choice := menu()) != "0":
+        print("Результат:", actions[choice](input("Введите строку: ")))
+
+
+if __name__ == "__main__":
+    main()
