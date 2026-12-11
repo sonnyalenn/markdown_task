@@ -15,3 +15,18 @@ def itallic(s: str) -> str:
     if len(s) > 2 and s[0] == "*" and s[-1] == "*" and s[1] != "*" and s[-2] != "*":
         return f"<em>{s[1:-1]}</em>"
     return s
+
+
+MENU = """
+1 - преобразовать **текст** в <strong>
+2 - преобразовать *текст* в <em>
+0 - выход"""
+
+
+def menu() -> str:
+    while True:
+        print(MENU)
+        choice = input("Выберите пункт: ").strip()
+        if choice in ("0", "1", "2"):
+            return choice
+        print("Нет такого пункта, повторите ввод")
